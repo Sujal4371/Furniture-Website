@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <title>SMF Furniture - Home</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background: linear-gradient(270deg,#ffffff, #debd63,#ffffff);
+            
+        }
+        header {
+            background: linear-gradient(270deg,#9a0c01,#010694);
+            color: #ffffff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin: 0 10px;
+        }
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .hero-section {
+            background-color: #a1b0c1;
+            color: #ffffff;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .featured-products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .product {
+            background-color: #ffffff;
+            padding: 10px;
+            width: 200px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .product img {
+            max-width: 100%;
+            height: auto;
+        }
+        footer {
+            background-color: #333;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .testimonial {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+         .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+        .search-input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            outline: none; /* Removes the default focus outline */
+            transition: all 0.3s ease; /* Smooth transition for focus effect */
+        }
+        .search-input:focus {
+            border-color: #4CAF50; /* Changes border color when focused */
+        }
+        .search-button {
+            padding: 10px 20px;
+            margin-left: -50px; /* Negative margin to overlap button on the input */
+            border-radius: 0 20px 20px 0;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            outline: none;
+        }
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        .search-input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            outline: none; /* Removes the default focus outline */
+            transition: all 0.3s ease; /* Smooth transition for focus effect */
+        }
+        .search-input:focus {
+            border-color: #4CAF50; /* Changes border color when focused */
+        }
+        .search-button {
+            padding: 10px 20px;
+            margin-left: -50px; /* Negative margin to overlap button on the input */
+            border-radius: 0 20px 20px 0;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            outline: none;
+        }
+        .container1 {
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 50px;
+    margin-bottom: 100px;
+  }
+  .product {
+    float: left;
+    width: 33.333%;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  .product img {
+    width: 100%;
+    height: 275px;
+  }
+  .product-details {
+    background-color: #ffcc00;
+    padding: 20px;
+    text-align: center;
+  }
+  /* Clear floats */
+  .clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+  }
+        .container-info {
+            width: 90%;
+            margin: auto;
+            overflow: hidden;
+            margin-top: 100px;
+            margin-bottom: 100px;
+        }
+        .box {
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+        }
+        h1 {
+            background-color: #a1b0c1;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+     <script>
+        function updatePlaceholder(element) {
+            if (element.placeholder === 'Search...') {
+                element.placeholder = 'Type here...';
+            } else {
+                element.placeholder = 'Search...';
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo" style="text-align: left; ">
+            <img src="Logo of the website.jpg" alt="" style="height: 150px; width: 150px ; border-radius: 150px ; align-items: center;">
+        </div>
+        
+        <div class="search-container">
+            <form action="/search" method="get">
+                <input type="search" class="search-input" name="query" placeholder="Search..." onfocus="updatePlaceholder(this)" onblur="updatePlaceholder(this)">
+                <button type="submit" class="search-button">Go</button>
+            </form>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="Original Website.HTML">Home</a></li>
+                <li><a href="sofa.html">Sofas</a></li>
+                <li><a href="Wardrobe.html">Wardrobes</a></li>
+                <li><a href="Dining Tables.html"> Dining Tables</a></li>
+                <li><a href="Beds.html">Beds</a></li>
+                <li><a href="abouts.html">About Us</a></li>
+                <li><a href="abouts.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1>Welcome To SMF Furnitures </h1>
+        <p>Find The Perfect Furniture For Your Home.</p>
+        
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <!-- Carasouel -->
+        <div id="carouselExampleCaptions" class="carousel slide">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="Home 1st image.jpg" class="d-block w-100" alt="1st Slider" style="height: 1000px; width: 1400px;">
+                <div class="carousel-caption d-none d-md-block">
+                  <h5>Crafting Your Creative Space </h5>
+                  <p>Transform Your Productive Space,Boost Your Productivity With Style</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img src="Original image of 2nd  Carasouel slider.jpg" class="d-block w-100" alt="2nd Slider" style="height: 1000px; width: 1500px;">
+                <div class="carousel-caption d-none d-md-block">
+                  <h5 style="color: black;">Comfortable And Special</h5>
+                  <p style="color: black;">Modern Generation Modern Furniture </p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img src="Original image of 3rd Carasouel slider.jpg" class="d-block w-100" alt="3rd Slider" style="height: 1000px; width: 1600px ;">
+                <div class="carousel-caption d-none d-md-block">
+                  <h5>Exclusive Royal Collection </h5>
+                  <p>Giving Your Interior A Royal Look</p>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+       
+        </div>
+        <div>
+        </section>
+
+
+        <section class="Featured">
+            <div class="container heading" style="text-align: center; color: #ff4400; border: 2px solid #000; padding: 10px; width: 300px;
+            margin: 20px auto ; margin-top: 100px ;" >
+              <b><h4>Featured Products</h4></b>
+
+
+            </div>
+
+        <div class="container1 clearfix">
+            <div class="product">
+              <img src="Dining Table Best seller 1st.jpg" alt=" Kitchen">
+              <div class="product-details">
+                <h2>Get an Kitchen</h2>
+                <p>Starting at Rs.1,95,000</p>
+                <p>Buy Luxury modular kitchens and Pleasure of Comfort. </p>
+              </div>
+            </div>
+            
+            <div class="product">
+              <img src="Beds Best seller 1st.jpg" alt="Bedroom Set">
+              <div class="product-details">
+                <h2>Luxury bedroom sets</h2>
+                <p>Starting at Rs.1,07,990</p>
+                <p>Explore our curated bedroom furniture sets with the perfect sleep.</p>
+              </div>
+            </div>
+            
+            <div class="product">
+              <img src="Sofa best seller 1st.jpg" alt="Living Room Set">
+              <div class="product-details">
+                <h2>Luxury living room sets</h2>
+                <p>Starting at Rs.1,96,370</p>
+                <p>Make this multifunctional space that meets all your needs. </p>
+              </div>
+            </div>
+
+            <div class="product">
+                <img src="Dining Table Best seller 2nd.jpg" alt=" Kitchen">
+                <div class="product-details">
+                  <h2>Get an  Kitchen</h2>
+                  <p>Starting at Rs.1,82,000</p>
+                  <p>Buy Luxury modular kitchens And Enjoy the Comfort. </p>
+                </div>
+              </div>
+              
+              <div class="product">
+                <img src="Beds Best seller 2nd.jpg" alt="Bedroom Set">
+                <div class="product-details">
+                  <h2>Luxury bedroom sets</h2>
+                  <p>Starting at Rs.97,990</p>
+                  <p>Explore our curated bedroom furniture sets at most Luxury prices</p>
+                </div>
+              </div>
+              
+              <div class="product">
+                <img src="Sofa best seller 2nd.jpg" alt="Living Room Set">
+                <div class="product-details">
+                  <h2>Luxury living room sets</h2>
+                  <p>Starting at Rs.86,370</p>
+                  <p>Make this multifunctional space that meets all your needs.</p>
+                </div>
+              </div>
+          </div>
+        
+        <!-- Add more products here -->
+    </section>
+
+    <div class="container-info">
+        <h1>Explore Our Exclusive Furniture Collections</h1>
+        <div class="box">
+            <h2>Sofas</h2>
+            <p>Choose from a range of comfortable and stylish sofas, available in leather, fabric, and more. Options include sectional, chesterfield, sofa-cum-beds, and loveseats tailored for every taste and space.</p>
+        </div>
+        <div class="box">
+            <h2>Dining Tables</h2>
+            <p>Our dining tables are available in a variety of sizes and styles, including round, rectangular, and extendable designs made from wood, glass, and metal to suit any dining room.</p>
+        </div>
+        <div class="box">
+            <h2>Chairs</h2>
+            <p>Find chairs for every occasion and area in your home, from plush armchairs to practical office chairs, stylish dining chairs, and relaxing rocking chairs.</p>
+        </div>
+        <div class="box">
+            <h2>Beds</h2>
+            <p>Explore our collection of beds, featuring king, queen, and twin sizes in platform, canopy, and storage designs, ensuring comfort and functionality for your bedroom.</p>
+        </div>
+        <div class="box">
+            <h2>Wardrobes</h2>
+            <p>Our wardrobes come in various designs including walk-ins, sliding doors, and fitted wardrobes with customizable interiors to organize your clothing and accessories efficiently.</p>
+        </div>
+        <div class="box">
+            <h2>Our Commitment to Quality</h2>
+            <p>At our company, we adhere to the highest standards of furniture manufacturing. Our commitment to quality ensures that each piece is both aesthetically pleasing and long-lasting, tailored to the needs of the modern market.</p>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <section class="testimonial" id="testimonial">
+        <h2>What Our Customers Say</h2>
+        <blockquote>
+            "Great service and beautiful furniture! Will shop here again."
+        </blockquote>
+        <!-- Add more testimonials -->
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 SMF Furnitures . All rights reserved.</p>
+    </footer>
+
+   
+</body>
+</html>
