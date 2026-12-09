@@ -1,0 +1,19 @@
+{
+  "name": "smf-furnitures",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SMF Furnitures - AI-Powered MERN Stack Furniture E-Commerce Platform",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n SERVER,CLIENT -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test",
+    "lint": "npm --prefix client run lint && npm --prefix server run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

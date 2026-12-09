@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *, .theme-dark *));
+
+:root {
+  color-scheme: light dark;
+  --smf-ivory: #FAF7F2;
+  --smf-cream: #F2EBE0;
+  --smf-beige: #E4D9C8;
+  --smf-charcoal: #23201E;
+  --smf-wood: #6E4B32;
+  --smf-wood-dark: #543723;
+  --smf-muted: #6C655E;
+  --smf-surface: #FFFFFF;
+  --smf-border: #E7DFD3;
+
+  --bg-page: light-dark(#FAF7F2, #151311);
+  --bg-surface: light-dark(#FFFFFF, #1F1C19);
+  --bg-cream: light-dark(#F2EBE0, #28231F);
+  --bg-beige: light-dark(#E4D9C8, #332D27);
+  --text-primary: light-dark(#23201E, #F5EFE6);
+  --text-secondary: light-dark(#6C655E, #B8AEA2);
+  --border-subtle: light-dark(#E7DFD3, #37302A);
+  --accent-wood: light-dark(#6E4B32, #C99A72);
+  --accent-wood-hover: light-dark(#543723, #D9AE88);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-wood);
+    outline-offset: 2px;
+  }
+
+  input, select, textarea {
+    font-size: max(1rem, 1em);
+  }
+}
+
+/* Native <dialog> modal scroll containment per modern-web-guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(20, 17, 15, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Custom hairline scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent-wood) 45%, transparent);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

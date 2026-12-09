@@ -1,0 +1,25 @@
+import { body } from 'express-validator';
+
+export const registerValidator = [
+  body('name').trim().isLength({ min: 2, max: 100 }).withMessage('Name must be between 2 and 100 characters'),
+  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('password')
+    .isLength({ min: 8, max: 128 })
+    .withMessage('Password must be at least 8 characters long'),
+  body('phone').optional().trim().isLength({ max: 20 }).withMessage('Invalid phone number'),
+];
+
+export const loginValidator = [
+  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('password').notEmpty().withMessage('Password is required'),
+];
+
+export const forgotPasswordValidator = [
+  body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+];
+
+export const resetPasswordValidator = [
+  body('password')
+    .isLength({ min: 8, max: 128 })
+    .withMessage('New password must be at least 8 characters'),
+];
